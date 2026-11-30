@@ -110,8 +110,6 @@ The same six models across 6 of the 13 categories — note how the ordering chan
 column. Numbers in headers are task counts; **bold** marks the best of these six models in a
 column, not the best of all 40.
 
-The live leaderboard also includes self-reported submissions, currently SpliceBERT and the Carbon family, with Carbon-8B and Carbon-3B at the top in full-shot.
-
 | Model | Histone mod. (30) | Promoters (22) | Enhancers (8) | DNA methyl. (8) | Splice sites (7) | lncRNA (6) |
 |-------|------|------|------|------|------|------|
 | GENERator-eukaryote-3b | 0.537 | **0.774** | **0.488** | **0.440** | 0.648 | 0.453 |
@@ -122,7 +120,7 @@ The live leaderboard also includes self-reported submissions, currently SpliceBE
 | Omni-DNA-1B | 0.505 | 0.759 | 0.474 | 0.290 | 0.604 | 0.323 |
 
 **[→ All 40 models, all 13 categories, all 100 tasks, in 1-/10-/full-shot](https://huggingface.co/spaces/darlednik/geneb-leaderboard)**
-— filter by regime, metric (MCC / accuracy / macro-F1), and model size.
+— filter by regime, metric (MCC / accuracy / macro-F1), and model size. The live leaderboard also includes self-reported submissions, currently SpliceBERT and the Carbon family, with Carbon-8B and Carbon-3B at the top in full-shot.
 
 ---
 
