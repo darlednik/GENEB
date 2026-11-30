@@ -92,7 +92,7 @@ correlations, non-linear probe checks, and few-shot sensitivity analyses.)*
 
 ---
 
-## Leaderboard — top 6 of 40
+## Leaderboard — top 6 of the 40 paper models
 
 Full-shot, MCC. **Macro** = mean of the 13 category scores (each weighs 1/13); **Micro** =
 mean over all 100 tasks.
@@ -109,6 +109,8 @@ mean over all 100 tasks.
 The same six models across 6 of the 13 categories — note how the ordering changes column to
 column. Numbers in headers are task counts; **bold** marks the best of these six models in a
 column, not the best of all 40.
+
+The live leaderboard also includes self-reported submissions, currently SpliceBERT and the Carbon family, with Carbon-8B and Carbon-3B at the top in full-shot.
 
 | Model | Histone mod. (30) | Promoters (22) | Enhancers (8) | DNA methyl. (8) | Splice sites (7) | lncRNA (6) |
 |-------|------|------|------|------|------|------|
