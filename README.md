@@ -308,7 +308,7 @@ the pinned dataset revision are sufficient for another user to repeat the evalua
 
 ## Known limitations of the probe
 
-In the full regime, the probe stops at max_iter=1000. Models with small embedding norms converge well before that, so the cap does not affect them. Models with large norms, for example GENERator, Carbon and GENA-LM, often stop short, and their scores are a point on the optimiser path rather than a minimum. In a check on 8 models and 7 tasks (#3), running these fits to convergence moved per-task MCC by up to about 0.03 in either direction but did not change the mean ranking. The largest mean shift was about +0.01, for GENERator-1.2B.
+In the full regime, the probe stops at max_iter=1000. Models with small embedding norms converge well before that, so the cap does not affect them. Models with large norms, for example GENERator, Carbon and GENA-LM, often stop short, and their scores are a point on the optimiser path rather than a minimum. In a check on 8 models and 7 tasks [#3](https://github.com/darlednik/GENEB/issues/3)), running these fits to convergence moved per-task MCC by up to about 0.03 in either direction but did not change the mean ranking. The largest mean shift was about +0.01, for GENERator-1.2B.
 
 Because these fits stop early, they are sensitive to small numerical differences. Since GENEB-0.1.1 the harness pins the probe to one thread, so the probe itself gives the same result on any machine. Embeddings computed on different hardware or in bf16 can still shift full-regime scores of non-converged models by around 0.01 per task.
 
