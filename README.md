@@ -162,7 +162,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for evaluation and submission instruction
 | Evaluation | logistic-regression probe on frozen embeddings (`max_iter=1000`) |
 | Regimes | `full`, `10shot`, `1shot` |
 | Metrics | MCC (primary; robust to class imbalance), accuracy, macro-F1 |
-| Seeds | `13, 17, 42, 123, 997` — results averaged over all five |
+| Seeds | `13, 17, 42, 123, 997`, results averaged over all five (in `full` they give the same fit, see [Known limitations of the probe](#known-limitations-of-the-probe)) |
 | Subsampling | tasks exceeding 10⁵ sequences are subsampled; MCC was shown empirically to stabilize beyond this size |
 | Data pin | dataset revision fixed in `benchmark/benchmark_spec.json` |
 
@@ -305,6 +305,14 @@ maintainer infrastructure. Community submissions are marked `self-reported` in m
 
 A run is considered reproducible when the submitted extractor, the GENEB harness version, and
 the pinned dataset revision are sufficient for another user to repeat the evaluation.
+
+## Known limitations of the probe
+
+In the full regime, lbfgs often stops at max_iter=1000 for models with large embedding norms, for example GENERator, Carbon and GENA-LM. Their scores are a point on the optimiser path rather than a minimum. In a check on 8 models and 7 tasks (#3), the average ranking did not change when fits were run to convergence, but individual task scores moved by up to about 0.03.
+
+Because these fits stop early, they are sensitive to small numerical differences. Since GENEB-0.1.1 the harness pins the probe to one thread, so the probe itself gives the same result on any machine. Embeddings computed on different hardware or in bf16 can still shift full-regime scores of non-converged models by around 0.01 per task.
+
+random_state does not affect lbfgs, so in the full regime the five seeds give the same fit. Seeds only change which examples are drawn in the 1-shot and 10-shot regimes.
 
 ---
 
